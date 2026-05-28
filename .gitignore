@@ -1,0 +1,6 @@
+.env
+data/
+uploads/
+ghost-coach-*.png
+.DS_Store
+node_modules/

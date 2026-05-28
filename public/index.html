@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ghost Coach</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="app"></main>
+    <template id="auth-template">
+      <section class="auth-shell">
+        <div class="auth-copy">
+          <p class="eyebrow">Cricket batting intelligence</p>
+          <h1>Ghost Coach</h1>
+          <p class="hero-copy">Turn every stance photo into one clear correction, one useful drill, and a visible improvement loop.</p>
+          <div class="proof-grid">
+            <div><strong>Vision AI</strong><span>stance analysis</span></div>
+            <div><strong>Progress</strong><span>score trend</span></div>
+            <div><strong>Memory</strong><span>session chat</span></div>
+          </div>
+        </div>
+        <section class="auth-panel">
+          <div class="tabs">
+            <button class="tab active" data-auth-tab="register">Create account</button>
+            <button class="tab" data-auth-tab="login">Log in</button>
+          </div>
+          <form id="register-form" class="auth-form">
+            <label>Full name<input name="fullName" required placeholder="Ritik Sharma"></label>
+            <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+            <label>Password<input name="password" type="password" required minlength="6" placeholder="Minimum 6 characters"></label>
+            <div class="form-row">
+              <label>Role<select name="role"><option>Batsman</option><option>All-rounder</option><option>Wicketkeeper batter</option></select></label>
+              <label>Experience<select name="experience"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+            </div>
+            <label>Age<input name="age" inputmode="numeric" placeholder="17"></label>
+            <button class="primary" type="submit">Start coaching</button>
+          </form>
+          <form id="login-form" class="auth-form hidden">
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password<input name="password" type="password" required></label>
+            <button class="primary" type="submit">Open dashboard</button>
+          </form>
+          <p id="auth-error" class="error" role="alert"></p>
+        </section>
+      </section>
+    </template>
+
+    <template id="dashboard-template">
+      <section class="app-shell">
+        <aside class="sidebar">
+          <div>
+            <p class="eyebrow">Ghost Coach</p>
+            <h2 id="player-name">Player</h2>
+            <p id="player-meta" class="muted">Cricket batting</p>
+          </div>
+          <nav>
+            <button class="nav-button active" data-view="coach">Analyze</button>
+            <button class="nav-button" data-view="history">History</button>
+            <button class="nav-button" data-view="progress">Progress</button>
+            <button class="nav-button" data-view="compare">Compare</button>
+          </nav>
+          <button id="logout" class="ghost">Log out</button>
+        </aside>
+        <section class="workspace">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Batting stance coach</p>
+              <h1 id="view-title">Analyze session</h1>
+            </div>
+            <div class="status-pill" id="api-status">Demo-ready</div>
+          </header>
+
+          <section id="coach-view" class="view">
+            <div class="analysis-grid">
+              <section class="upload-panel">
+                <div class="upload-zone" id="drop-zone">
+                  <input id="image-input" type="file" accept="image/png,image/jpeg">
+                  <div id="empty-upload">
+                    <div class="upload-mark">+</div>
+                    <h3>Upload batting stance</h3>
+                    <p>JPEG or PNG under 5MB. Side-on or front-on photos work best.</p>
+                  </div>
+                  <img id="preview" alt="Uploaded stance preview" class="hidden">
+                </div>
+                <button id="analyze-button" class="primary" disabled>Analyze stance</button>
+                <p id="upload-error" class="error"></p>
+              </section>
+              <section id="feedback-panel" class="feedback-panel empty-state">
+                <h2>Your coaching report will appear here</h2>
+                <p>Each report is designed around a practical improvement loop: score, strengths, technical flaws, one priority fix, and a drill.</p>
+              </section>
+            </div>
+          </section>
+
+          <section id="history-view" class="view hidden">
+            <div id="history-list" class="history-list"></div>
+          </section>
+
+          <section id="progress-view" class="view hidden">
+            <section class="progress-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Improvement loop</p>
+                  <h2>Score trend</h2>
+                </div>
+                <span id="session-count" class="muted">0 sessions</span>
+              </div>
+              <canvas id="progress-chart" width="900" height="340"></canvas>
+              <div id="progress-insight" class="insight"></div>
+            </section>
+          </section>
+
+          <section id="compare-view" class="view hidden">
+            <section class="progress-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Session comparison</p>
+                  <h2>Latest vs previous</h2>
+                </div>
+                <span id="compare-status" class="muted">Need 2 sessions</span>
+              </div>
+              <div id="comparison-panel" class="comparison-panel"></div>
+            </section>
+          </section>
+        </section>
+      </section>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
